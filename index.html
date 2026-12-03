@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -5,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Rijalul Fajar</title>
   <link rel="icon" href="Logo.png" />
+
   <style>
     html, body {
       margin: 0;
@@ -12,12 +14,12 @@
       width: 100%;
       height: 100%;
       background-color: #eee;
-      overflow: hidden; /* Mencegah scroll ganda */
+      overflow: hidden;
     }
 
     .iframe-container {
       width: 100%;
-      height: 100dvh; /* Menggunakan dvh agar pas di mobile browser */
+      height: 100dvh;
       overflow: hidden;
     }
 
@@ -29,11 +31,12 @@
     }
   </style>
 </head>
+
 <body>
   <div class="iframe-container">
     <iframe
       id="app"
-      src="https://script.google.com/macros/s/AKfycbwTAcGXbesnUOlT_XI-eoQ5gxlSTuRAuQxFJhwICFkC65Gkc_8Lw07NCodJsDyBnSUNdQ/exec"
+      src="https://script.google.com/macros/s/AKfycbzN6WkUG9uq8taI65SqwaQHlU4eNQ-iFPGDQkR8ydBb7XIj7ziZO833781fOA2FCtVheA/exec"
       scrolling="yes"
       allowfullscreen="true"
       webkitallowfullscreen="true"
@@ -45,23 +48,15 @@
   <script>
   (function () {
     const GAS_URL =
-      'https://script.google.com/macros/s/AKfycbwTAcGXbesnUOlT_XI-eoQ5gxlSTuRAuQxFJhwICFkC65Gkc_8Lw07NCodJsDyBnSUNdQ/exec';
+      'https://script.google.com/macros/s/AKfycbzN6WkUG9uq8taI65SqwaQHlU4eNQ-iFPGDQkR8ydBb7XIj7ziZO833781fOA2FCtVheA/exec';
 
     const iframe = document.getElementById('app');
-
-    // Ambil seluruh parameter dari URL domain utama.
     const params = new URLSearchParams(window.location.search);
-
-    // Buat URL tujuan Google Apps Script.
     const targetURL = new URL(GAS_URL);
 
-    // Teruskan parameter, termasuk page, token, dan handoff.
     targetURL.search = params.toString();
-
-    // Muat aplikasi ke dalam iframe.
     iframe.src = targetURL.toString();
   })();
   </script>
-
 </body>
 </html>

@@ -41,5 +41,27 @@
       allow="fullscreen; camera; microphone; display-capture; geolocation;">
     </iframe>
   </div>
+
+  <script>
+  (function () {
+    const GAS_URL =
+      'https://script.google.com/macros/s/AKfycbwTAcGXbesnUOlT_XI-eoQ5gxlSTuRAuQxFJhwICFkC65Gkc_8Lw07NCodJsDyBnSUNdQ/exec';
+
+    const iframe = document.getElementById('app');
+
+    // Ambil seluruh parameter dari URL domain utama.
+    const params = new URLSearchParams(window.location.search);
+
+    // Buat URL tujuan Google Apps Script.
+    const targetURL = new URL(GAS_URL);
+
+    // Teruskan parameter, termasuk page, token, dan handoff.
+    targetURL.search = params.toString();
+
+    // Muat aplikasi ke dalam iframe.
+    iframe.src = targetURL.toString();
+  })();
+  </script>
+
 </body>
 </html>
